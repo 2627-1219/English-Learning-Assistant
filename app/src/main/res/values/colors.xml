@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backgrounds -->
+    <color name="bg_darker">#0A0A0F</color>
+    <color name="bg_dark">#0F0F1A</color>
+    <color name="bg_card">#1A1A2E</color>
+    <color name="bg_card2">#16213E</color>
+    <color name="border">#2A2A45</color>
+
+    <!-- Gold accent -->
+    <color name="gold">#F5C842</color>
+    <color name="gold_dark">#C9A227</color>
+    <color name="gold_soft">#3D3010</color>
+
+    <!-- Teal accent -->
+    <color name="teal_accent">#00C9B1</color>
+    <color name="teal_soft">#00332E</color>
+
+    <!-- Text -->
+    <color name="text_primary">#F0F0FF</color>
+    <color name="text_muted">#7A7A99</color>
+    <color name="text_hint">#44445A</color>
+
+    <!-- Score feedback -->
+    <color name="score_great">#4CAF50</color>
+    <color name="score_good">#F5C842</color>
+    <color name="score_poor">#EF5350</color>
+
+    <!-- System -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0F172A">
+
+    <!-- ── HEADER ── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1E293B"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <!-- Fila 1: Avatar + Nombre + Level chip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:text="🧑‍🦱"
+                android:textSize="26sp"
+                android:gravity="center"
+                android:background="@drawable/avatar_bg"
+                android:layout_marginEnd="12dp"
+                tools:ignore="HardcodedText"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Jake"
+                    android:textColor="#F1F5F9"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Native speaker · Austin, TX 🇺🇸"
+                    android:textColor="#94A3B8"
+                    android:textSize="12sp"
+                    tools:ignore="HardcodedText"/>
+            </LinearLayout>
+
+            <!-- Racha de días -->
+            <TextView
+                android:id="@+id/streakLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔥 0 días"
+                android:textColor="#FB923C"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:background="@drawable/chip_bg"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:layout_marginEnd="6dp"
+                tools:ignore="HardcodedText"/>
+
+            <!-- Nivel -->
+            <TextView
+                android:id="@+id/levelChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⭐ Rookie"
+                android:textColor="#38BDF8"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:background="@drawable/chip_bg"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                tools:ignore="HardcodedText"/>
+        </LinearLayout>
+
+        <!-- Fila 2: Topic -->
+        <TextView
+            android:id="@+id/topicLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="📌 Topic: daily life"
+            android:textColor="#64748B"
+            android:textSize="12sp"
+            tools:ignore="HardcodedText"/>
+
+        <!-- Fila 3: Barra XP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:id="@+id/xpLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="XP: 0/100"
+                android:textColor="#94A3B8"
+                android:textSize="11sp"
+                android:layout_marginEnd="8dp"
+                tools:ignore="HardcodedText"/>
+
+            <ProgressBar
+                android:id="@+id/xpProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="8dp"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/xp_progress_bar"
+                tools:ignore="HardcodedText"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1E3A5F"/>
+
+    <!-- ── CHAT ── -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/chatRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"/>
+
+    <!-- ── ZONA DE VOZ / TEXTO ── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1E293B"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp">
+
+        <!-- Estado del mic -->
+        <TextView
+            android:id="@+id/micStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Tap 🎙️ and speak to Jake"
+            android:textColor="#64748B"
+            android:textSize="13sp"
+            android:layout_marginBottom="12dp"
+            tools:ignore="HardcodedText"/>
+
+        <!-- Botón MIC grande (modo voz) -->
+        <ImageButton
+            android:id="@+id/micButton"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:background="@drawable/mic_btn_bg"
+            app:tint="#FFFFFF"
+            android:contentDescription="Speak"
+            android:layout_marginBottom="12dp"
+            tools:ignore="HardcodedText"/>
+
+        <!-- ✅ inputContainer: Input de texto (modo texto, oculto por defecto) -->
+        <LinearLayout
+            android:id="@+id/inputContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/messageInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Type in English…"
+                android:textColor="#F1F5F9"
+                android:textColorHint="#475569"
+                android:textSize="15sp"
+                android:background="@drawable/input_field_bg"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:maxLines="4"
+                android:imeOptions="actionSend"
+                android:inputType="textCapSentences|textMultiLine"
+                android:autofillHints="no"
+                tools:ignore="HardcodedText"/>
+
+            <ImageButton
+                android:id="@+id/sendButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:src="@android:drawable/ic_menu_send"
+                android:background="@drawable/send_btn_bg"
+                app:tint="#FFFFFF"
+                android:contentDescription="Send"
+                android:visibility="gone"
+                tools:ignore="HardcodedText"/>
+        </LinearLayout>
+
+        <!-- Toggle voz/texto -->
+        <TextView
+            android:id="@+id/toggleModeBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="⌨️ Switch to text"
+            android:textColor="#38BDF8"
+            android:textSize="13sp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            tools:ignore="HardcodedText"/>
+
+    </LinearLayout>
+</LinearLayout>

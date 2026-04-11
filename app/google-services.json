@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1095374250136",
+    "project_id": "mimicry-speak",
+    "storage_bucket": "mimicry-speak.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1095374250136:android:8a9ec65aea1a357ca370ed",
+        "android_client_info": {
+          "package_name": "com.sanlitech.miprimerapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1095374250136-fa7ld9o8s7qgcpbp0na4cc6gio487a9n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sanlitech.miprimerapp",
+            "certificate_hash": "5e4e22ce0dddcad17a72290b3027961f3caf847e"
+          }
+        },
+        {
+          "client_id": "1095374250136-8ia448tg4i6nicbfcb5rsbttlftdh5p5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVNIWoiCKz7UKeZFqrdG63_0HmI-68UDE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1095374250136-8ia448tg4i6nicbfcb5rsbttlftdh5p5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

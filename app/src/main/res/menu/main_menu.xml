@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_reminders"
+        android:title="⏰ Recordatorios"
+        android:icon="@drawable/ic_notification"/>
+    <item
+        android:id="@+id/action_stats"
+        android:title="📊 Estadísticas"
+        android:icon="@android:drawable/ic_menu_info_details"/>
+</menu>

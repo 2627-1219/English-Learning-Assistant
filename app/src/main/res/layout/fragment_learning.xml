@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/bg_darker"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learning_header_title"
+                    android:textColor="@color/teal_accent"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.15"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLearnLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learning_level_default"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="130dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_spinner_teal"
+                android:gravity="center">
+
+                <Spinner
+                    android:id="@+id/spinnerCefr"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:popupBackground="@color/bg_card"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+            </LinearLayout>
+
+            <!-- Botón de Recordatorios -->
+            <TextView
+                android:id="@+id/btnReminders"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:text="🔔"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_arrow_btn"
+                android:contentDescription="@string/desc_reminders" />
+
+            <!-- Botón de Estadísticas -->
+            <TextView
+                android:id="@+id/btnStats"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:text="📊"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_arrow_btn"
+                android:contentDescription="@string/desc_statistics" />
+
+            <!-- Boton ver tutorial -->
+            <TextView
+                android:id="@+id/btnShowTutorial"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:text="\?"
+                android:textColor="@color/teal_accent"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_arrow_btn"
+                android:contentDescription="@string/desc_tutorial" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ProgressBar
+                android:id="@+id/progressLearn"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_bar_teal" />
+
+            <TextView
+                android:id="@+id/tvXpLearn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 100 XP"
+                android:textColor="@color/teal_accent"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginStart="10dp" />
+        </LinearLayout>
+
+        <!-- ✨ IA: Badge + Loader + Botón Refresh — debajo de la barra XP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/tvAIBadge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✨ Lecciones IA"
+                android:textColor="#A78BFA"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/progressAILoad"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="6dp"
+                android:indeterminateTint="#A78BFA"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnRefreshAI"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="🔄 Nueva lección"
+                android:textSize="11sp"
+                android:textColor="#A78BFA"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Counter + flechas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tvCefrDesc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/learning_cefr_description_default"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp" />
+
+                <ImageButton
+                    android:id="@+id/btnLearnPrev"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_arrow_left"
+                    android:background="@drawable/bg_arrow_btn"
+                    android:contentDescription="@string/desc_previous"
+                    android:padding="4dp" />
+
+                <TextView
+                    android:id="@+id/tvLearnCounter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1 / 100"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp" />
+
+                <ImageButton
+                    android:id="@+id/btnLearnNextArrow"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_arrow_right"
+                    android:background="@drawable/bg_arrow_btn"
+                    android:contentDescription="@string/desc_next"
+                    android:padding="4dp" />
+            </LinearLayout>
+
+            <!-- QUESTION CARD -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/learning_question_label"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.15"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="14dp" />
+
+                    <TextView
+                        android:id="@+id/tvLearnQuestion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/learning_question_default"
+                        android:textColor="@color/text_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:lineSpacingMultiplier="1.25"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- ✨ IA: Tip gramatical — debajo de la pregunta -->
+                    <TextView
+                        android:id="@+id/tvAITip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#1A7C3AED"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="7dp"
+                        android:paddingBottom="7dp"
+                        android:text="💡 tip"
+                        android:textColor="#C4B5FD"
+                        android:textSize="12sp"
+                        android:lineSpacingMultiplier="1.2"
+                        android:layout_marginBottom="14dp"
+                        android:visibility="gone" />
+
+                    <Button
+                        style="@style/Btn.Ghost"
+                        android:id="@+id/btnLearnListenQuestion"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="@string/learning_btn_listen_question"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ANSWER BUTTON -->
+            <Button
+                style="@style/Btn.Gold"
+                android:id="@+id/btnLearnSpeak"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="@string/learning_btn_speak"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Next (texto) -->
+            <Button
+                style="@style/Btn.Text"
+                android:id="@+id/btnLearnNext"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/learning_btn_next"
+                android:layout_marginBottom="10dp" />
+
+            <!-- EXAM BUTTON -->
+            <Button
+                android:id="@+id/btnLearnTakeExam"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="@string/learning_btn_take_exam"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#E65100"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone" />
+
+            <!-- RESULT CARD -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardLearnResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card2"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tvLearnResult"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:gravity="center"
+                        android:layout_marginBottom="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvLearnSimilarity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="13sp"
+                        android:textColor="@color/text_muted"
+                        android:gravity="center" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ✨ IA: Feedback personalizado — debajo del resultado -->
+            <TextView
+                android:id="@+id/tvAIFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="#1A0EA5E2"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:text="🤖 feedback"
+                android:textColor="#BAE6FD"
+                android:textSize="13sp"
+                android:lineSpacingMultiplier="1.35"
+                android:visibility="gone" />
+
+            <!-- MODEL ANSWER CARD -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardModelAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Label respuesta modelo -->
+                    <TextView
+                        android:id="@+id/tvModelAnswerLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/learning_model_answer_label"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.15"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- Texto respuesta modelo -->
+                    <TextView
+                        android:id="@+id/tvModelAnswer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:lineSpacingMultiplier="1.25"
+                        android:layout_marginBottom="20dp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Botón escuchar respuesta modelo -->
+                    <Button
+                        android:id="@+id/btnListenAnswer"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="@string/learning_btn_listen_answer"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        style="@style/Btn.Ghost"
+                        android:layout_marginBottom="12dp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Texto lo que dijo el usuario -->
+                    <TextView
+                        android:id="@+id/tvUserSaidInCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/teal_accent"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:lineSpacingMultiplier="1.25"
+                        android:visibility="gone"
+                        android:layout_marginBottom="10dp" />
+
+                    <!-- Botón escuchar lo que dijo el usuario -->
+                    <Button
+                        style="@style/Btn.Ghost"
+                        android:id="@+id/btnListenUserSaid"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:text="🔊 Escuchar lo que dije"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- Ver traducción -->
+                    <TextView
+                        android:id="@+id/btnLearnShowTranslation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/learning_btn_show_translation"
+                        android:textColor="@color/text_muted"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvLearnTranslation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/teal_accent"
+                        android:textSize="17sp"
+                        android:visibility="gone"
+                        android:layout_marginTop="10dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

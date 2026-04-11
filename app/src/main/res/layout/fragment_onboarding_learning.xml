@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ── Título del slide ─────────────────────────────────────── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🗣️ Sección Learning"
+            android:textColor="@color/teal_accent"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="La IA intercala lecciones personalizadas cada 5 preguntas"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginBottom="14dp" />
+
+        <!-- ── Badge de IA (igual al tvAIBadge de LearningFragment) ── -->
+        <TextView
+            android:id="@+id/tvDemoBadge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1A00BFA5"
+            android:padding="10dp"
+            android:text="📚 Lección 1/5 · IA en 5 lecciones · 5 gen. disponibles"
+            android:textColor="@color/teal_accent"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ── Tarjeta de la pregunta ───────────────────────────────── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="#1E2A3A"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PREGUNTA"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/tvDemoQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="¿Cómo presentas a un amigo?"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Botones escuchar / hablar ─────────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/btnDemoListen"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="🔊 Escuchar"
+                android:textSize="13sp"
+                android:backgroundTint="#1E2A3A"
+                android:textColor="@color/text_primary"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnDemoSpeak"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="🎤 Responder"
+                android:textSize="13sp"
+                android:backgroundTint="@color/teal_accent"
+                android:textColor="#FFFFFF"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <!-- ── Tarjeta respuesta modelo ──────────────────────────────── -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardDemoAnswer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#1E2A3A"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp">
+
+            <TextView
+                android:id="@+id/tvDemoAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="14dp"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Tarjeta resultado ──────────────────────────────────────── -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardDemoResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#1E2A3A"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp">
+
+            <TextView
+                android:id="@+id/tvDemoResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="14dp"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Feedback de IA ─────────────────────────────────────────── -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="#1E2A3A"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="2dp">
+
+            <TextView
+                android:id="@+id/tvDemoAIFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="14dp"
+                android:visibility="gone"
+                android:background="#1A00BFA5"
+                android:textColor="@color/teal_accent"
+                android:textSize="12sp" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════════════════════════════
+             Tarjeta del EVENTO IA
+             Aparece cuando el usuario completa las 5 lecciones estáticas
+             ══════════════════════════════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardDemoAIEvent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#1E2A3A"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="#1A00BFA5">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🤖 SISTEMA DE IA INTERCALADA"
+                    android:textColor="@color/teal_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:id="@+id/tvDemoAIEvent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:lineSpacingMultiplier="1.4"
+                    android:layout_marginBottom="14dp" />
+
+                <Button
+                    android:id="@+id/btnDemoAIGenerate"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="🤖 Generar lecciones IA (gratis)"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/teal_accent"
+                    android:stateListAnimator="@null"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ── Hint / estado actual ───────────────────────────────────── -->
+        <TextView
+            android:id="@+id/tvDemoHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Toca 🔊 para escuchar, luego 🎤 para responder"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+</ScrollView>

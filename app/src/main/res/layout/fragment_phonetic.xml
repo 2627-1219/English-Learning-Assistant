@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/bg_darker"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PHONETIC AMBIGUITY"
+            android:textColor="@color/gold"
+            android:textSize="10sp"
+            android:letterSpacing="0.15"
+            android:textStyle="bold"
+            android:layout_marginBottom="2dp" />
+
+        <TextView
+            android:id="@+id/tvPhoneticTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Homophones"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/tabContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tabHomophones"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👂 Homophones"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tab_active"
+                    android:textColor="@color/bg_dark" />
+
+                <TextView
+                    android:id="@+id/tabMinimal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👄 Minimal Pairs"
+                    android:textSize="12sp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tab_inactive"
+                    android:textColor="@color/text_muted" />
+
+                <TextView
+                    android:id="@+id/tabHomographs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👁️ Homographs"
+                    android:textSize="12sp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tab_inactive"
+                    android:textColor="@color/text_muted" />
+
+                <TextView
+                    android:id="@+id/tabConnected"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌊 Connected"
+                    android:textSize="12sp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:background="@drawable/bg_tab_inactive"
+                    android:textColor="@color/text_muted" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Counter + flechas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <ImageButton
+                    android:id="@+id/btnPhoneticPrev"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_arrow_left"
+                    android:background="@drawable/bg_arrow_btn"
+                    android:contentDescription="Previous"
+                    android:padding="4dp" />
+
+                <TextView
+                    android:id="@+id/tvPhoneticCounter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="1 / 30"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:gravity="center" />
+
+                <ImageButton
+                    android:id="@+id/btnPhoneticNextArrow"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_arrow_right"
+                    android:background="@drawable/bg_arrow_btn"
+                    android:contentDescription="Next"
+                    android:padding="4dp" />
+            </LinearLayout>
+
+            <!-- MAIN CARD -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- WORD A -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_word_panel_a"
+                        android:padding="16dp"
+                        android:layout_marginBottom="10dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvWordA"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Blue"
+                                android:textColor="@color/text_primary"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvPronA"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="/bluː/"
+                                android:textColor="@color/teal_accent"
+                                android:textSize="13sp"
+                                android:fontFamily="monospace"
+                                android:layout_marginTop="2dp" />
+
+                            <TextView
+                                android:id="@+id/tvMeaningA"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Azul"
+                                android:textColor="@color/text_muted"
+                                android:textSize="13sp"
+                                android:layout_marginTop="4dp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/btnListenA"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:text="🔊"
+                            android:textSize="18sp"
+                            android:padding="0dp"
+                            style="@style/Btn.Ghost" />
+                    </LinearLayout>
+
+                    <!-- VS -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="VS"
+                        android:textColor="@color/text_hint"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.2"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp" />
+
+                    <!-- WORD B -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_word_panel_b"
+                        android:padding="16dp"
+                        android:layout_marginBottom="18dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvWordB"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Blew"
+                                android:textColor="@color/text_primary"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvPronB"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="/bluː/"
+                                android:textColor="@color/gold"
+                                android:textSize="13sp"
+                                android:fontFamily="monospace"
+                                android:layout_marginTop="2dp" />
+
+                            <TextView
+                                android:id="@+id/tvMeaningB"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sopló"
+                                android:textColor="@color/text_muted"
+                                android:textSize="13sp"
+                                android:layout_marginTop="4dp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/btnListenB"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:text="🔊"
+                            android:textSize="18sp"
+                            android:padding="0dp"
+                            style="@style/Btn.Ghost" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border"
+                        android:layout_marginBottom="14dp" />
+
+                    <!-- EXAMPLES LABEL — ID added so Fragment can translate it -->
+                    <TextView
+                        android:id="@+id/tvExamplesLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="EXAMPLES"
+                        android:textColor="@color/text_hint"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.15"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Example A row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="A "
+                            android:textColor="@color/teal_accent"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvExampleA"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="The sky is blue."
+                            android:textColor="@color/text_muted"
+                            android:textSize="14sp" />
+
+                        <Button
+                            android:id="@+id/btnPlayExampleA"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:text="▶"
+                            android:textSize="12sp"
+                            android:padding="0dp"
+                            style="@style/Btn.Text" />
+                    </LinearLayout>
+
+                    <!-- Example B row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="B "
+                            android:textColor="@color/gold"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvExampleB"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="The wind blew hard last night."
+                            android:textColor="@color/text_muted"
+                            android:textSize="14sp" />
+
+                        <Button
+                            android:id="@+id/btnPlayExampleB"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:text="▶"
+                            android:textSize="12sp"
+                            android:padding="0dp"
+                            style="@style/Btn.Text" />
+                    </LinearLayout>
+
+                    <!-- TIP -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_tip"
+                        android:padding="12dp">
+
+                        <!-- Tip label — ID added so Fragment can translate it -->
+                        <TextView
+                            android:id="@+id/tvTipLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="💡 TIP PARA IDENTIFICAR LA DIFERENCIA"
+                            android:textColor="@color/gold"
+                            android:textSize="9sp"
+                            android:letterSpacing="0.1"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="6dp" />
+
+                        <TextView
+                            android:id="@+id/tvTip"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="The spelling is the only difference."
+                            android:textColor="@color/text_muted"
+                            android:textSize="13sp"
+                            android:lineSpacingMultiplier="1.3" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ACTION BUTTONS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btnNeedsPractice"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:text="🔁  Again"
+                    style="@style/Btn.Ghost"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnGotIt"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:text="✅  Got it!"
+                    style="@style/Btn.Gold"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- Skip -->
+            <Button
+                android:id="@+id/btnPhoneticNext"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Skip  →"
+                style="@style/Btn.Text"
+                android:layout_marginBottom="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

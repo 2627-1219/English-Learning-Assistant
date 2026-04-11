@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Mimicry Speak</string>
+    <string name="default_web_client_id">1095374250136-8qbm6d0bspt7pmudkqcpldgct1ehscvp.apps.googleusercontent.com</string>
+
+    <!-- Learning Fragment -->
+    <string name="learning_header_title">INGLÉS HABLADO</string>
+    <string name="learning_level_default">Principiante</string>
+    <string name="learning_cefr_description_default">Preguntas básicas</string>
+    <string name="learning_question_label">💬  PREGUNTA</string>
+    <string name="learning_question_default">How are you today?</string>
+    <string name="learning_btn_listen_question">🔊  Escuchar pregunta</string>
+    <string name="learning_btn_speak">🎤  Responder</string>
+    <string name="learning_btn_next">Siguiente pregunta  →</string>
+    <string name="learning_btn_take_exam">📝  Tomar examen para desbloquear A1</string>
+    <string name="learning_model_answer_label">Respuesta modelo</string>
+    <string name="learning_btn_listen_answer">🔊  Escuchar respuesta modelo</string>
+    <string name="learning_btn_show_translation">👁  Ver traducción</string>
+
+    <!-- Content Descriptions -->
+    <string name="desc_reminders">Recordatorios</string>
+    <string name="desc_statistics">Estadísticas</string>
+    <string name="desc_tutorial">Ver tutorial</string>
+    <string name="desc_previous">Anterior</string>
+    <string name="desc_next">Siguiente</string>
+</resources>

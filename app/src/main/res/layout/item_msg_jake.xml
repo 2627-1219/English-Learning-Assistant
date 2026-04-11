@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="start"
+    android:paddingBottom="8dp">
+
+    <!-- Avatar pequeño de Jake -->
+    <TextView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:text="🧑‍🦱"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/avatar_small_bg"/>
+
+    <!-- Burbuja + traducción -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="60dp"
+        android:orientation="vertical">
+
+        <!-- Texto de Jake -->
+        <TextView
+            android:id="@+id/messageBubble"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bubble_jake"
+            android:padding="14dp"
+            android:textColor="#F1F5F9"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp"/>
+
+        <!-- Hint "tap to translate" -->
+        <TextView
+            android:id="@+id/tapHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="👆 Tap to translate"
+            android:textColor="#475569"
+            android:textSize="11sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="4dp"
+            android:visibility="visible"/>
+
+        <!-- Caja de traducción (oculta por defecto) -->
+        <TextView
+            android:id="@+id/translationText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bubble_translation"
+            android:padding="12dp"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:fontFamily="sans-serif-light"
+            android:lineSpacingExtra="3dp"
+            android:layout_marginTop="4dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</LinearLayout>

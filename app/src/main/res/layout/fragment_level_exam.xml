@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- ── Level Selector ─────────────────────────────────────────── -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardLevelSelector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="visible"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="📝 Level Exam"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:gravity="center"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choose any level you want to exam"
+                    android:textSize="14sp"
+                    android:textColor="#888888"
+                    android:gravity="center"
+                    android:layout_marginBottom="24dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🎯  Select level:"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:layout_marginBottom="8dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerLevelSelector"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="#F0EEFF"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:layout_marginBottom="20dp"/>
+
+                <Button
+                    android:id="@+id/btnStartExam"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🚀  Start Exam"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#6C63FF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- ✨ IA: Loader — visible mientras Groq genera las preguntas ── -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <!-- Este CardView entero actúa como contenedor del loader.
+                 Lo controlamos via progressExamAILoad (visibility del ProgressBar
+                 hace que el CardView padre quede visible/gone via código) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="24dp">
+
+                <ProgressBar
+                    android:id="@+id/progressExamAILoad"
+                    style="?android:attr/progressBarStyle"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:indeterminateTint="#6C63FF"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/tvExamAIStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="✨ Generando examen personalizado con IA…"
+                    android:textSize="14sp"
+                    android:textColor="#6C63FF"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.3"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- ── Header del examen ───────────────────────────────────────── -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvExamTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📝 Level Exam"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A2E"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/tvExamProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1 / 10"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:gravity="center"
+                android:layout_marginTop="4dp"/>
+
+            <ProgressBar
+                android:id="@+id/progressExam"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="8dp"
+                android:max="10"
+                android:progress="0"
+                android:progressTint="#6C63FF"
+                android:progressBackgroundTint="#DDDDDD"/>
+
+            <!-- ✨ IA: Badge que indica si las preguntas son de IA o estáticas -->
+            <TextView
+                android:id="@+id/tvExamAIBadge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="✨ Preguntas generadas por IA"
+                android:textSize="11sp"
+                android:textColor="#6C63FF"
+                android:gravity="center"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- ── Question card ───────────────────────────────────────────── -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardExamQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Type badge + audio button -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/tvExamQuestionType"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="📋 Multiple Choice"
+                        android:textSize="13sp"
+                        android:textColor="#6C63FF"
+                        android:textStyle="bold"/>
+
+                    <ImageButton
+                        android:id="@+id/btnExamPlayAudio"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@color/teal_accent"
+                        android:src="@android:drawable/ic_btn_speak_now"
+                        android:contentDescription="Play audio"
+                        android:padding="8dp"/>
+                </LinearLayout>
+
+                <!-- Prompt -->
+                <TextView
+                    android:id="@+id/tvExamPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Question goes here"
+                    android:textSize="17sp"
+                    android:textColor="#1A1A2E"
+                    android:lineSpacingMultiplier="1.3"/>
+
+                <!-- ── Multiple Choice ── -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardExamMultipleChoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:visibility="gone"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#00000000">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <Button
+                            android:id="@+id/btnExamOpt0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:textColor="#FFFFFF"
+                            android:backgroundTint="#6C63FF"
+                            android:textSize="15sp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btnExamOpt1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:textColor="#FFFFFF"
+                            android:backgroundTint="#6C63FF"
+                            android:textSize="15sp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btnExamOpt2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:textColor="#FFFFFF"
+                            android:backgroundTint="#6C63FF"
+                            android:textSize="15sp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btnExamOpt3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="#FFFFFF"
+                            android:backgroundTint="#6C63FF"
+                            android:textSize="15sp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ── Oral ── -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardExamOral"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:visibility="gone"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#00000000">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <Button
+                            android:id="@+id/btnExamSpeak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🎤  Speak Now"
+                            android:textSize="16sp"
+                            android:backgroundTint="#FF5722"
+                            android:textColor="#FFFFFF"
+                            android:paddingStart="32dp"
+                            android:paddingEnd="32dp"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp"/>
+
+                        <TextView
+                            android:id="@+id/tvExamOralFeedback"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:textSize="14sp"
+                            android:textColor="#555555"
+                            android:gravity="center"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ── Written (Translation + Dictation) ── -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardExamWritten"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:visibility="gone"
+                    app:cardCornerRadius="0dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#00000000">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etExamWritten"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Write your answer…"
+                            android:textSize="16sp"
+                            android:padding="12dp"
+                            android:background="@color/bg_card2"
+                            android:inputType="textCapSentences"
+                            android:imeOptions="actionDone"
+                            android:maxLines="2"/>
+
+                        <Button
+                            android:id="@+id/btnExamSubmitWritten"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="✅  Submit"
+                            android:textColor="#FFFFFF"
+                            android:backgroundTint="#4CAF50"
+                            android:textSize="15sp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- ── Per-question feedback card ─────────────────────────────── -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardExamFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvExamFeedbackResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="✅ Correct!"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/tvExamFeedbackCorrect"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textSize="15sp"
+                    android:textColor="#555555"
+                    android:gravity="center"/>
+
+                <Button
+                    android:id="@+id/btnExamNextQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Next Question →"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#6C63FF"
+                    android:textSize="15sp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- ── Final results card ──────────────────────────────────────── -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardExamResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="28dp"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tvExamResultsTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎉 ¡Passed!"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/tvExamResultsScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="9 / 10  (90%)"
+                    android:textSize="22sp"
+                    android:textColor="#1A1A2E"
+                    android:textStyle="bold"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/tvExamResultsMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textSize="15sp"
+                    android:textColor="#555555"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.3"/>
+
+                <Button
+                    android:id="@+id/btnExamContinue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Go to A1 →"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#4CAF50"
+                    android:textSize="16sp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:visibility="gone"/>
+
+                <Button
+                    android:id="@+id/btnExamRetry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="🔄  Choose another level"
+                    android:textColor="#6C63FF"
+                    android:backgroundTint="#F0EEFF"
+                    android:textSize="15sp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <!-- Tab row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/bg_darker"
+        android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingTop="12dp" android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/tabWrite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✏️ Writing"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_tab_active"
+            android:textColor="@color/bg_dark" />
+
+        <TextView
+            android:id="@+id/tabDictation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎧 Dictation"
+            android:textSize="12sp"
+            android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_tab_inactive"
+            android:textColor="@color/text_muted" />
+
+        <TextView
+            android:id="@+id/tabFlashcards"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🃏 Vocab"
+            android:textSize="12sp"
+            android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp"
+            android:background="@drawable/bg_tab_inactive"
+            android:textColor="@color/text_muted" />
+    </LinearLayout>
+
+    <!-- Child fragment container -->
+    <FrameLayout
+        android:id="@+id/practiceContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

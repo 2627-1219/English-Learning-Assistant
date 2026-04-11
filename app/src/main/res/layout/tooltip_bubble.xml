@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal">
+
+    <!-- Globo del tooltip -->
+    <TextView
+        android:id="@+id/tvTooltipText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="260dp"
+        android:text=""
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:lineSpacingMultiplier="1.4"
+        android:padding="14dp"
+        android:background="@drawable/bg_tooltip" />
+
+    <!-- Flecha apuntando hacia abajo (al botón) -->
+    <View
+        android:layout_width="16dp"
+        android:layout_height="10dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/ic_tooltip_arrow" />
+
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Overlay oscuro semitransparente para que el texto sea legible sobre la imagen -->
+    <solid android:color="#B3000000" />
+</shape>

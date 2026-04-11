@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navLearning"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="A1→C1" />
+
+    <item
+        android:id="@+id/navShadowing"
+        android:icon="@android:drawable/ic_btn_speak_now"
+        android:title="Shadow" />
+
+    <item
+        android:id="@+id/navPhonetic"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="Phonetics" />
+
+    <item
+        android:id="@+id/navWriting"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Writing" />
+
+    <item
+        android:id="@+id/navFlashcard"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Vocab" />
+
+</menu>
